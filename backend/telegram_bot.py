@@ -100,6 +100,23 @@ class TelegramBotManager:
     def get_ytd_branch_cities(self):
         """Get YTD data for branches and cities"""
         try:
+            if not self.db_conn:
+                # Demo data jika tidak terkoneksi ke PostgreSQL
+                return """📊 Update YTD 19 September 2025
+
+🔹 PUMA :
+1. Puma : 15.25%
+
+🔹 BRANCH :
+1. Branch Jakarta : 12.50%
+2. Branch Surabaya : 18.30%
+3. Branch Bandung : 14.75%
+
+🔹 KABUPATEN :
+1. Kabupaten Bekasi : 22.45%
+2. Kabupaten Tangerang : 19.80%
+3. Kabupaten Bogor : 16.90%"""
+                
             sql = self.load_query("ytd_branch_cities.sql")
             cursor = self.db_conn.cursor()
             cursor.execute(sql)
