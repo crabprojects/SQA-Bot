@@ -45,15 +45,21 @@ class TelegramBotManager:
     async def init_db_connections(self):
         """Initialize database connections"""
         try:
-            # PostgreSQL connection
-            self.db_conn = psycopg2.connect(
-                host=self.PG_HOST,
-                port=self.PG_PORT,
-                dbname=self.PG_NAME,
-                user=self.PG_USER,
-                password=self.PG_PASSWORD
-            )
-            logger.info("✅ PostgreSQL connected")
+            # PostgreSQL connection (with fallback)
+            try:
+                self.db_conn = psycopg2.connect(
+                    host=self.PG_HOST,
+                    port=self.PG_PORT,
+                    dbname=self.PG_NAME,
+                    user=self.PG_USER,
+                    password=self.PG_PASSWORD,
+                    connect_timeout=10
+                )
+                logger.info("✅ PostgreSQL connected")
+            except Exception as pg_error:
+                logger.warning(f"⚠️ PostgreSQL connection failed: {pg_error}")
+                logger.info("📝 Running in demo mode with mock data")
+                self.db_conn = None
             
             # MongoDB connection
             self.mongo_client = AsyncIOMotorClient(self.MONGO_URL)
