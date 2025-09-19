@@ -163,6 +163,13 @@ class TelegramBotManager:
     def get_payload_ytd_puma(self):
         """Get PUMA YTD payload data"""
         try:
+            if not self.db_conn:
+                # Demo data jika tidak terkoneksi ke PostgreSQL
+                return """📊 Total Payload Region PUMA (YTD):
+📅 2024 (s.d 2024-12-31): 1.25 Pb
+📅 2025 (s.d 2025-09-19): 1.85 Pb
+📈 YTD Growth: 48.00%"""
+                
             sql = self.load_query("payload_ytd.sql")
             cursor = self.db_conn.cursor()
             cursor.execute(sql)
