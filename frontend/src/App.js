@@ -105,15 +105,15 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
       <BrowserRouter>
         <div className="flex flex-col h-screen">
           {/* Header */}
-          <header className="bg-white shadow-sm border-b">
+          <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex justify-between items-center py-4">
                 <div className="flex items-center space-x-4">
-                  <h1 className="text-2xl font-bold text-gray-900">
+                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                     🤖 Bot Telegram Admin
                   </h1>
                   <div className="flex items-center space-x-2">
@@ -121,13 +121,13 @@ function App() {
                       botStatus === "running" ? "bg-green-500" : 
                       botStatus === "stopped" ? "bg-red-500" : "bg-yellow-500"
                     }`}></div>
-                    <span className="text-sm text-gray-600">
+                    <span className="text-sm text-gray-600 dark:text-gray-400">
                       Status: {botStatus === "running" ? "Aktif" : 
                               botStatus === "stopped" ? "Berhenti" : "Loading..."}
                     </span>
                   </div>
                 </div>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-gray-500 dark:text-gray-400">
                   Admin: syahar
                 </div>
               </div>
@@ -135,24 +135,10 @@ function App() {
           </header>
 
           {/* Navigation */}
-          <nav className="bg-white border-b">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex space-x-8">
-                <a href="/" className="border-b-2 border-blue-500 py-4 px-1 text-sm font-medium text-blue-600">
-                  Dashboard
-                </a>
-                <a href="/users" className="border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
-                  Manajemen User
-                </a>
-                <a href="/logs" className="border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
-                  Log Aktivitas
-                </a>
-              </div>
-            </div>
-          </nav>
+          <Navigation />
 
           {/* Main Content */}
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900">
             <Routes>
               <Route path="/" element={<Dashboard stats={stats} botStatus={botStatus} />} />
               <Route path="/users" element={<UserManagement />} />
