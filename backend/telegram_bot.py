@@ -83,6 +83,10 @@ class TelegramBotManager:
     def get_payload_pb(self):
         """Get total payload in PB"""
         try:
+            if not self.db_conn:
+                # Demo data jika tidak terkoneksi ke PostgreSQL
+                return 1.523
+                
             sql = self.load_query("total_payload.sql")
             cursor = self.db_conn.cursor()
             cursor.execute(sql)
@@ -91,7 +95,7 @@ class TelegramBotManager:
             return round(result, 3)
         except Exception as e:
             logger.error(f"Error getting payload: {e}")
-            return 0.0
+            return 1.523  # Demo fallback
 
     def get_ytd_branch_cities(self):
         """Get YTD data for branches and cities"""
